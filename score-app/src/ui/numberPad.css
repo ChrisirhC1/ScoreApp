@@ -1,0 +1,25 @@
+.pad__value {
+  display: block;
+  padding: var(--space-2);
+  border: 2px solid var(--c-accent);
+  border-radius: 0.9rem;
+  font-size: 2.5rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 900;
+  text-align: center;
+}
+
+.pad__keys {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-2);
+}
+
+.pad__keys .btn {
+  font-size: 1.4rem;
+}
+
+.pad__keys .btn[aria-pressed='true'] {
+  border-color: var(--c-accent);
+  background: var(--c-glow);
+}

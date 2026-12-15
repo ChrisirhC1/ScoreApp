@@ -2,54 +2,42 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+**This repository is public: document the app only. No plans, personal notes or deployment guides.**
+
 ## Project overview
 
-ScoreApp is a React scoreboard web app for tracking player/team scores in games. It is deployed to GitHub Pages at `https://ChrisirhC1.github.io/ScoreApp/`. All app source lives under `score-app/`.
+ScoreApp is a board game score keeper (React + TypeScript + Vite), installable as a PWA, live at `https://ChrisirhC1.github.io/ScoreApp/`. No backend: everything stays in the browser. All app source lives under `score-app/`. The UI is in French.
+
+Full documentation (French): `docs/v2.0/`. `docs/v1.0/` is an archive of the previous version; do not update it.
 
 ## Commands
 
 All commands must be run from `score-app/`:
 
 ```bash
-cd score-app
-npm run dev       # Start dev server (Vite)
-npm run build     # Production build → dist/
-npm run lint      # ESLint check
-npm run preview   # Preview production build locally
-npm run deploy    # Build + publish to GitHub Pages via gh-pages
+npm run dev       # Dev server (no service worker)
+npm run test      # Vitest (src/**/*.test.ts)
+npm run typecheck # tsc --noEmit
+npm run lint      # ESLint
+npm run build     # Typecheck + production build → dist/
+npm run preview   # Serve the build, PWA included
 ```
-
-No test suite exists in this project.
 
 ## Architecture
 
-State is centralized in a single React Context: `src/context/PlayerContext.jsx`. It is the only place where players and teams are read/written. All components consume it via the `usePlayers()` hook. State is persisted automatically to `localStorage` on every mutation — no backend or API calls.
+- `src/core/` — pure logic, no React: engines, session store, standings, team setup, storage, wake lock. Tests live here and in `src/games/`.
+- `src/games/<id>/` — one `GameDefinition` per game (`src/games/types.ts`), registered in `registry.ts`. Screens are generic: options, rules and score input come from the definition. Adding a game: `docs/v2.0/jeux.md`.
+- `src/features/` — one folder per screen. `src/app/` — HashRouter and the browser-backed stores. `src/ui/` — shared components.
+- `src/i18n/fr.ts` — every UI string.
 
-**Data model**
-- `players[]` — `{ id, name, score, team? }` (team field only present in team mode)
-- `teams[]` — `{ id, teamName }`
-- `isTeamMode` — boolean toggled by `teamMode(bool)` in context
-- `isNegativeScore` — boolean controlling whether scores can go below 0
+## Rules of the code
 
-**Component tree**
-```
-App → Home
-  ├── Header           (controls: new game, options, reset + collapses into ➕ button)
-  │     ├── ModalPlayerSetup → FormSetupSolo / FormSetupEquipe
-  │     ├── ModalConfirmReset
-  │     ├── ModalOptions
-  │     └── Confetti   (easter egg triggered by clicking "Score App" title)
-  ├── PlayerCard[]     (per player: +/- 1 buttons, score display, delta animation)
-  │     └── ModalMoreScore  (score increment options: ±1/2/5/10/100/1000, click-to-edit exact score)
-  └── Footer
-```
-
-**Key behaviors**
-- In team mode, `Home` groups `PlayerCard` components under `<h2>` team headings using `getPlayersByTeam(team.id)`.
-- `PlayerCard` shows a transient "+N" / "-N" delta overlay that disappears after 3 seconds (via `useRef`-managed timeout).
-- `ModalMoreScore` opens when the player name is clicked; score value is also click-to-edit inline.
-- Vite `base` is set to `/ScoreApp/` for correct asset paths on GitHub Pages.
-
-## Styling
-
-Bootstrap 5 + React-Bootstrap are used for layout and UI components. Each component has a co-located `.css` file for overrides. No CSS preprocessor.
+- A game is a list of events (`score`, `round`) replayed by its engine; scores are never stored. A new event type must also be added to the validator in `core/session/session.ts`.
+- Team mode: points are entered per player and summed per team.
+- Storage slots are versioned and must never throw. No game history: only the current game, recent names and settings are kept.
+- Custom CSS with variables (`src/styles/`), no component library. Shared styles are imported before `App` in `main.tsx` so screens can override them.
+- Keep tap targets ≥ 48px, never rely on colour alone, respect `prefers-reduced-motion` (the title easter egg in `ui/Brand.tsx` is user-triggered and keeps its confetti).
+- Rule summaries are in our own words, with a link to the publisher.
+- Vite `base` defaults to `/ScoreApp/` (`VITE_BASE` overrides it).
+- A CSP meta tag is injected at build time (`plugins/csp.ts`): everything is same-origin, so add any external resource there. Check with `npm run preview`.
+- The service worker only runs in a production build (`registerType: 'prompt'`). `package.json` overrides `glob` under `workbox-build` to keep `npm audit` clean.

@@ -1,20 +1,32 @@
 # 🎯 ScoreApp - L'App Ultime pour Suivre tes Scores ! 🎮
 
-**Bienvenue dans ScoreApp !** 🎉 Que tu sois en pleine compétition acharnée avec tes amis ou que tu veuilles simplement garder une trace de tes performances, cette appli est là pour toi ! 🏆
+**Bienvenue dans ScoreApp !** 🎉 Choisis ton jeu, ajoute les joueurs, et laisse le téléphone compter les points. 🏆
 
-## 🚀 Fonctionnalités Épiques
+## 🚀 Fonctionnalités
 
-🔥 **Gestion des Joueurs** : Ajoute, modifie et supprime tes joueurs en un clin d'œil ! 👤✨  
-💥 **Mode Équipe** : Joue en solo ou forme des équipes pour voir qui domine la partie ! 🤝⚔️  
-📊 **Classement en Temps Réel** : Qui est le boss ? Regarde le classement et mets la pression aux autres ! 👀🏅  
-🔢 **Options de Score** : Autorise (ou non) les scores négatifs... parce que parfois, la défaite fait mal ! 😅❌  
-🔄 **Réinitialisation Facile** : Nouveau jeu, nouvelle chance ! Remets les compteurs à zéro en un clic ! 🔃🆕
+🎲 **Cinq jeux** : Points libres, Scrabble, Domino, Uno et Skyjo, avec leurs règles de comptage  
+🤝 **Solo ou équipes** : ajoute les joueurs, forme les équipes, mélange !  
+👆 **Saisie facile** : gros boutons, pavé numérique, et « Annuler » quand on se trompe  
+🏅 **Podium et revanche** à la fin de la partie  
+📱 **Installable** sur l'écran d'accueil, utilisable **hors ligne**  
+🔆 **Écran allumé** pendant la partie  
+🔒 **Sans compte** : tout reste sur ton téléphone
 
 ## 🎯 Comment ça marche ?
 
-Tu es prêt(e) ? C'est simple comme bonjour ! 👇
+1️⃣ Ouvre 👉 [Score App](https://chrisirhc1.github.io/ScoreApp/)  
+2️⃣ Choisis un jeu et ajoute les joueurs  
+3️⃣ Joue, note les points, et domine le classement ! 🎮🥇
 
-1️⃣ **Clique ici pour accéder à ScoreApp** 👉 [Score App](https://chrisirhc1.github.io/ScoreApp/)  
-2️⃣ **Joue, amuse-toi et domine le classement !** 🎮🥇
+## 📚 Documentation
 
-Et voilà, c'est tout ! Bonne partie ! 😃🎊
+- [Version 2.0](./docs/v2.0/README.md)
+- [Version 1.0 (archive)](./docs/v1.0/README.md)
+
+## 🛠️ Pour développer
+
+```bash
+cd score-app
+npm install
+npm run dev
+```

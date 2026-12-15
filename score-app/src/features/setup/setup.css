@@ -1,0 +1,103 @@
+.setup__title {
+  margin: 0;
+}
+
+.setup__add {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.setup__hint {
+  margin: 0 0 var(--space-2);
+  font-size: 0.85rem;
+}
+
+.team-field {
+  border-left: 6px solid hsl(var(--hue) 80% 55%);
+}
+
+.roster {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.roster__item {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--space-2);
+}
+
+.roster__item .chips {
+  grid-column: 1 / -1;
+}
+
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.stepper h2 {
+  flex: 1;
+}
+
+.stepper output {
+  min-width: 1.5rem;
+  font-size: 1.25rem;
+  font-weight: 800;
+  text-align: center;
+}
+
+.icon-button:disabled {
+  cursor: default;
+  opacity: 0.4;
+}
+
+.segmented {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.segmented label {
+  position: relative;
+  flex: 1;
+  cursor: pointer;
+}
+
+.segmented input {
+  position: absolute;
+  opacity: 0;
+}
+
+.segmented span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  min-height: var(--tap);
+  padding: 0.4rem 0.6rem;
+  border: 2px solid var(--c-border);
+  border-radius: 0.9rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.segmented input:checked + span {
+  border-color: var(--c-accent);
+  background: var(--c-glow);
+  font-weight: 800;
+}
+
+.segmented input:focus-visible + span {
+  outline: 3px solid var(--c-accent-2);
+  outline-offset: 2px;
+}
+
+.setup__start p {
+  margin: 0 0 var(--space-2);
+  text-align: center;
+}

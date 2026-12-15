@@ -1,0 +1,65 @@
+.result__hero {
+  text-align: center;
+}
+
+.result__trophy {
+  display: block;
+  font-size: 5rem;
+  line-height: 1.1;
+  filter: drop-shadow(0 0 24px rgba(250, 204, 21, 0.7));
+}
+
+.result__hero h1 {
+  margin: var(--space-2) 0 0;
+  overflow-wrap: anywhere;
+}
+
+.ranking {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ranking__line {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.ranking__line.is-first {
+  border: 2px solid #eab308;
+  box-shadow: 0 0 20px rgba(234, 179, 8, 0.35);
+}
+
+.ranking__rank {
+  min-width: 2rem;
+  font-size: 1.5rem;
+  font-weight: 900;
+  text-align: center;
+}
+
+.ranking__name {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-weight: 800;
+}
+
+.ranking__name small {
+  display: block;
+  font-weight: 400;
+}
+
+.ranking__total {
+  font-size: 1.6rem;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.ranking__total small {
+  font-size: 0.75rem;
+  font-weight: 400;
+}

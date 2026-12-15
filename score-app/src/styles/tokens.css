@@ -1,0 +1,31 @@
+/* Couleurs et mesures de l'app. Tout le reste passe par ces variables. */
+:root {
+  --space-2: 0.5rem;
+  --space-4: 1rem;
+  --space-6: 1.75rem;
+  --radius: 1.25rem;
+  /* Taille minimale d'une zone tactile. */
+  --tap: 3rem;
+
+  color-scheme: dark;
+  --c-bg: #0d0d1a;
+  --c-surface: #17172e;
+  --c-border: rgba(139, 92, 246, 0.35);
+  --c-text: #e2e8f0;
+  --c-text-muted: #a5b4cb;
+  --c-accent: #8b5cf6;
+  --c-accent-2: #22d3ee;
+  --c-glow: rgba(139, 92, 246, 0.45);
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --c-bg: #f0f2ff;
+  --c-surface: #ffffff;
+  --c-border: rgba(124, 58, 237, 0.25);
+  --c-text: #1e293b;
+  --c-text-muted: #4b5a70;
+  --c-accent: #6d28d9;
+  --c-accent-2: #0e7490;
+  --c-glow: rgba(124, 58, 237, 0.2);
+}

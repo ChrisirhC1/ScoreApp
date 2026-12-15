@@ -1,0 +1,23 @@
+.settings__title {
+  margin: 0;
+}
+
+.settings__help {
+  margin: var(--space-2) 0 0;
+  font-size: 0.85rem;
+}
+
+.settings__message {
+  margin: 0;
+  font-weight: 700;
+  text-align: center;
+}
+
+.settings__message:empty {
+  display: none;
+}
+
+.settings__list {
+  margin-bottom: 0;
+  padding-left: 1.2rem;
+}
