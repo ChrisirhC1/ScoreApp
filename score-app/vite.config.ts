@@ -40,7 +40,7 @@ export default defineConfig(({ mode }) => {
       }),
     ],
     // Chemin sous lequel le site est servi.
-    base: env.VITE_BASE || '/ScoreApp/',
+    base: env.VITE_BASE || '/',
     test: {
       environment: 'node',
       include: ['{src,plugins}/**/*.test.ts'],

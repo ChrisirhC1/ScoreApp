@@ -14,7 +14,7 @@
 
 ## 🎯 Comment ça marche ?
 
-1️⃣ Ouvre 👉 [Score App](https://chrisirhc1.github.io/ScoreApp/)  
+1️⃣ Ouvre 👉 [Score App](https://scoreo.ch/)  
 2️⃣ Choisis un jeu et ajoute les joueurs  
 3️⃣ Joue, note les points, et domine le classement ! 🎮🥇
 

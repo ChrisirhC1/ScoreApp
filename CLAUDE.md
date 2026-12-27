@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project overview
 
-ScoreApp is a board game score keeper (React + TypeScript + Vite), installable as a PWA, live at `https://ChrisirhC1.github.io/ScoreApp/`. No backend: everything stays in the browser. All app source lives under `score-app/`. The UI is in French.
+ScoreApp is a board game score keeper (React + TypeScript + Vite), installable as a PWA, live at `https://scoreo.ch/`. No backend: everything stays in the browser. All app source lives under `score-app/`. The UI is in French.
 
 Full documentation (French): `docs/v2.0/`. `docs/v1.0/` is an archive of the previous version; do not update it.
 
@@ -38,6 +38,6 @@ npm run preview   # Serve the build, PWA included
 - Custom CSS with variables (`src/styles/`), no component library. Shared styles are imported before `App` in `main.tsx` so screens can override them.
 - Keep tap targets ≥ 48px, never rely on colour alone, respect `prefers-reduced-motion` (the title easter egg in `ui/Brand.tsx` is user-triggered and keeps its confetti).
 - Rule summaries are in our own words, with a link to the publisher.
-- Vite `base` defaults to `/ScoreApp/` (`VITE_BASE` overrides it).
+- Vite `base` defaults to `/` (`VITE_BASE` overrides it).
 - A CSP meta tag is injected at build time (`plugins/csp.ts`): everything is same-origin, so add any external resource there. Check with `npm run preview`.
 - The service worker only runs in a production build (`registerType: 'prompt'`). `package.json` overrides `glob` under `workbox-build` to keep `npm audit` clean.
