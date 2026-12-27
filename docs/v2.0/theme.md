@@ -34,4 +34,4 @@ Dans `main.tsx`, les styles communs sont importés **avant** `App`, pour que les
 
 ## Easter egg
 
-Sur l'accueil, toucher le titre « Score App » affiche « Créé par Chris 😏 » avec des confettis (`ui/Brand.tsx`). Toucher de nouveau les arrête.
+Sur l'accueil, toucher le titre « Scoreo » affiche « Créé par Chris 😏 » avec des confettis (`ui/Brand.tsx`). Toucher de nouveau les arrête.

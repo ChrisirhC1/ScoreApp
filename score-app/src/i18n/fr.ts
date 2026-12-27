@@ -3,7 +3,7 @@
 const plural = (n: number, word: string) => (Math.abs(n) > 1 ? `${word}s` : word)
 
 export const fr = {
-  appName: 'Score App',
+  appName: 'Scoreo',
   easterEgg: 'Créé par Chris 😏',
 
   units: {

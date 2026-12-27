@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project overview
 
-ScoreApp is a board game score keeper (React + TypeScript + Vite), installable as a PWA, live at `https://scoreo.ch/`. No backend: everything stays in the browser. All app source lives under `score-app/`. The UI is in French.
+ScoreApp is a board game score keeper (React + TypeScript + Vite), installable as a PWA, live at `https://scoreo.ch/`. No backend: everything stays in the browser. All app source lives under `score-app/`. The UI is in French. The name displayed in the app is Scoreo; everything else keeps the ScoreApp name on purpose.
 
 Full documentation (French): `docs/v2.0/`. `docs/v1.0/` is an archive of the previous version; do not update it.
 

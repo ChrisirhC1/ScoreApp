@@ -20,8 +20,8 @@ export default defineConfig(({ mode }) => {
         // Les grandes icônes sont gardées par le téléphone à l'installation.
         includeManifestIcons: false,
         manifest: {
-          name: 'Score App',
-          short_name: 'Score App',
+          name: 'Scoreo',
+          short_name: 'Scoreo',
           description: 'Compteur de points pour les jeux de société.',
           lang: 'fr',
           display: 'standalone',
@@ -30,7 +30,7 @@ export default defineConfig(({ mode }) => {
           icons: [
             { src: 'logo/icon-192.png', sizes: '192x192', type: 'image/png' },
             { src: 'logo/icon-512.png', sizes: '512x512', type: 'image/png' },
-            { src: 'logo/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+            { src: 'logo/icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
           ],
         },
         workbox: {
